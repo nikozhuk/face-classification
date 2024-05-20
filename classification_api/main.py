@@ -3,6 +3,8 @@ from fastapi import FastAPI, File, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from io import BytesIO
 import tensorflow as tf
+import os
+from PIL import Image
 
 app = FastAPI()
 
@@ -24,6 +26,13 @@ async def predict_api(file: UploadFile = File(...)):
     """
     Accept an image upload and predict its class.
     """
+
+    image = read_imagefile(file)
+    predicted_emotion, prediction_prob_str = predict(image)
+       
+    return {"message": f"Successfully uploaded  {file.filename}", 
+            "predicted_emotions": {predicted_emotion}, 
+            "prediction_probability" :{prediction_prob_str}}
     #return response
 
 """
