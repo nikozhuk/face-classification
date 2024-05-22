@@ -15,15 +15,20 @@ def load_model():
     """
     # Load the saved model
 
-    # link to the pet faces emotions classification trained base model. ~ 0.42 accuracy
+    # 1.link to the pet faces emotions classification trained base model. ~ 0.42 accuracy
     #weights_url = "https://drive.google.com/file/d/1rDiUpuQkBiGh9-o0rqg4Tpr9U0Fg-ati/view?usp=drive_link"
     #weights_file = "faces_base.h5"
 
-    # link to the pet faces emotions classification trained model with transfer learning on top of inception v3 model.
+    # 2.link to the pet faces emotions classification trained model with transfer learning on top of inception v3 model.
     #weights_url = "https://drive.google.com/file/d/1z35VeMp0IeT5qWsKwhe-fVM0R_dasXer/view?usp=drive_link"
     #weights_file = "faces_transfer_inception_v3.h5"
 
-    model = keras.models.load_model("faces_transfer_inception_v3.h5")
+    # 3.link to the pet faces emotions classification trained model with transfer learning on top of inception v3 model.
+    #weights_url = "https://drive.google.com/file/d/13Xx5rm_jMSfcbt4I-g4vQA63ermZjRzo/view?usp=drive_link"
+    #weights_file = "balanced_dataset_efficientNEtB5.h5"
+
+
+    model = keras.models.load_model("balanced_dataset_efficientNEtB5.h5")
     print("Model loaded.")
 
     return model
