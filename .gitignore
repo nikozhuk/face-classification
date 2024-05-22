@@ -2,3 +2,6 @@ classification_api/venv
 venv
 # ignore uploading .h5 models
 *.h5
+# ignoring data
+classification_api/dataset
+*.jpg
