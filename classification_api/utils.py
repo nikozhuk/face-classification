@@ -61,6 +61,7 @@ def predict(image: Image.Image):
     """
     Predict the class of the image using the loaded model.
     """
+    image = image.resize((224,224))
     x = keras.utils.img_to_array(image)
     x = np.expand_dims(x, axis=0)
 
